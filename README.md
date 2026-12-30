@@ -1,12 +1,8 @@
 # Linear Code
 
-**See any file as an interactive graph - 30+ formats, live, without leaving your editor.**
+**See any file as an interactive graph - 40+ formats, live, without leaving your editor.**
 
-Open a file and Linear Code draws its *structure* beside the source: a JSON tree, a
-CSV schema, a Parquet footer, a Python call graph, an OWL ontology, a PDF outline.
-The graph is interactive - zoom, pan, search, and click a node to jump to the line
-that produced it. It re-renders as you type, and one toggle switches between a
-compact overview and a detailed view with every attribute, row, and column statistic.
+Open a file and Linear Code draws its *structure* beside the source: a JSON, YAML or XML tree, a data file structure and schema (CSV, Parquet, ORC, Avro, Pickle, etc.), a graph and API visualization (OpenAPI/Swagger, GraphML, DOT, etc.), a program graphs (Go, Python, C, Rust, Ruby, Javascript etc.), an Ontology (OWL, RDF, Turtle, LinkML, Ossie), a PDF or ML document structure and outline. The graph is interactive - zoom, pan, search, and click a node to jump to the line that produced it. It re-renders as you type, and one toggle switches between a compact overview and a detailed view with every attribute, row, and column statistic.
 
 Use it to:
 
@@ -39,6 +35,9 @@ Use it to:
   `is_a` edges for the taxonomy, labeled associations between classes, and enums with
   their coded values. The slots nothing references are collected into one node, so a
   generated schema shows you its own loose ends.
+* **Read an Ossie ontology the same way.** An **Apache Ossie** ontology YAML renders its entity
+  types as nodes with their properties and associations; Detailed adds value types, constraints
+  and the datasets each concept is mapped to.
 * **See what an MCP server actually exposes.** Point **Visual MCP** at an MCP URL and
   get its tools with their input schemas, prompts, and resources - plus, on request,
   the real result of calling a read-only tool.
@@ -137,6 +136,7 @@ The **Visual Project** command walks a folder and maps its structure: each direc
 | YAML | `.yaml`, `.yml` | The mapping/sequence tree. |
 | OpenAPI / Swagger | `.yaml`, `.json` | An endpoint map: tags as roots, one node per operation (method, path, parameters, responses). |
 | LinkML | `.yaml`, `.yml` (with `name:` + `classes`/`slots`/`enums`) | The conceptual model the schema describes: each class a node with its own slots as `slot: range` rows, `is_a` inheritance edges, labeled associations where a slot's range is another class, and enums as nodes of values with their codes. Detailed adds descriptions and slot facets, custom types, and a **Disconnected Slots** node holding the slots no class uses. |
+| Ossie ontology | `.yaml`, `.yml` (with `name:`, `version:` + `concepts`) | The conceptual model of an Apache Ossie ontology: each entity type a node with its relationships as `property: concept` rows, `extends` edges, labeled associations between entities, and closed value sets as nodes of values. Detailed adds descriptions, constraints, value types, and the datasets the concepts are mapped to |
 | CSV / TSV | `.csv`, `.tsv` | Table schema plus a top-rows data preview. |
 | Parquet | `.parquet` | Table schema and per-column statistic with a data preview. |
 | Pickle | `.pkl` | Dict/array schema and a data preview. |
@@ -229,7 +229,7 @@ The **Visual Project** command walks a folder and maps its structure: each direc
 
 ## Notes
 
-This extension uses Microsoft VSCode telemetry to collect standard anonymous non-identifying usage data when turned on (default).
+This extension collects anonymous usage data when turned on (default): file kinds and command names, errors, platform (OS, VS Code and extension version), an anonymous install id, approximate location (country and city, derived from the request IP, which is never stored), and preview duration and size. It never collects file contents, paths or URLs. Turn it off with the `linear-code.telemetry.enable` setting.
 
 
 ## Release Notes
